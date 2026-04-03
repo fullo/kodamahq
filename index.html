@@ -12,7 +12,7 @@
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Kodama HQ - Consulenza Strategica per la Sostenibilità IT">
     <meta property="og:description" content="Riportare l'equilibrio nell'ecosistema digitale. Scopri il nostro metodo per rendere la tua tecnologia più sostenibile.">
-    <meta property="og:image" content="https://www.kodamahq.it/social-header.png">
+    <meta property="og:image" content="https://www.kodamahq.it/social-header.webp">
     <meta property="og:url" content="https://www.kodamahq.it">
     <meta property="og:type" content="website">
     <meta property="twitter:card" content="summary_large_image">
@@ -27,9 +27,9 @@
         .font-brand-title { font-family: 'Cinzel Decorative', serif; }
         .font-section-title { font-family: 'Lora', serif; }
         :root {
-            --brand-green: #65a30d; /* Verde primario dal logo */
-            --brand-green-dark: #3f6212; /* Verde scuro per hover e testo */
-            --brand-green-light: #d9f99d; /* Verde chiaro per sfondi */
+            --brand-green: #65a30d;
+            --brand-green-dark: #3f6212;
+            --brand-green-light: #d9f99d;
         }
         .gradient-text {
             background: linear-gradient(to right, var(--brand-green), var(--brand-green-dark));
@@ -52,41 +52,76 @@
             justify-content: center;
             font-size: 1.5rem;
             font-weight: 700;
-            border: 4px solid #f9fafb; /* Colore di sfondo del body */
+            border: 4px solid #f9fafb;
             box-shadow: 0 0 0 1px #e2e8f0;
         }
         body { counter-reset: step-counter; }
-        
-        /* Stili per il gioco */
         .unit-card { transition: all 0.3s ease; }
         .unit-card.convinced { border-color: var(--brand-green); background-color: #f7fee7; }
         .argument-btn { transition: all 0.2s ease; }
         .argument-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .argument-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .progress-bar-fill { transition: width 0.5s ease-in-out; background-color: var(--brand-green); }
-
-        /* Stile per header fisso e menu */
         #main-nav.scrolled {
             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
             background-color: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(8px);
         }
-        /* Stile per menu mobile no-js */
         .mobile-menu-details summary::-webkit-details-marker { display: none; }
         .mobile-menu-details > summary { list-style: none; }
-        
-        section {
-            scroll-margin-top: 80px; /* Offset per l'ancora a causa del menu fisso */
+        section { scroll-margin-top: 80px; }
+
+        /* Accessibility */
+        .skip-to-content {
+            position: absolute; left: -9999px; top: 0; z-index: 999;
+            padding: 0.5rem 1rem; background: var(--brand-green); color: #fff;
+            font-weight: 600; border-radius: 0 0 0.5rem 0;
+        }
+        .skip-to-content:focus { left: 0; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
     </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Kodama HQ",
+      "description": "Consulenza strategica per la Sostenibilità IT. Piano in 4 fasi per ridurre l'impronta carbonica e creare valore responsabile.",
+      "url": "https://www.kodamahq.it",
+      "logo": "https://www.kodamahq.it/kodamahq.webp",
+      "image": "https://www.kodamahq.it/social-header.webp",
+      "email": "info@kodamahq.it",
+      "founder": {
+        "@type": "Person",
+        "name": "Francesco Fullone"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Daruma Consulting",
+        "url": "https://www.darumahq.it"
+      },
+      "areaServed": "IT",
+      "knowsAbout": ["Sostenibilità IT", "Green Software", "Web Sustainability Guidelines", "CSRD", "ESG", "Carbon Footprint", "SCI"],
+      "memberOf": [
+        {"@type": "Organization", "name": "W3C Sustainable Web"},
+        {"@type": "Organization", "name": "Green Software Foundation"},
+        {"@type": "Organization", "name": "Sloweb"}
+      ]
+    }
+    </script>
 </head>
 <body class="bg-gray-50 text-gray-700">
+    <a href="#main-content" class="skip-to-content">Salta al contenuto principale</a>
     <noscript>
-        <div class="bg-yellow-300 text-center p-2 fixed top-0 w-full z-50">Per un'esperienza interattiva completa, ti consigliamo di abilitare JavaScript.</div>
+        <div class="bg-yellow-300 text-center p-2 fixed top-0 w-full z-50" role="alert">Per un'esperienza interattiva completa, ti consigliamo di abilitare JavaScript.</div>
     </noscript>
 
     <!-- Header & Navigation -->
-    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white">
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white" aria-label="Navigazione principale">
         <div class="container mx-auto px-6">
             <div class="flex justify-between items-center py-4">
                 <a id="nav-brand" href="#" class="flex items-center space-x-2 transition-opacity duration-300 opacity-0">
@@ -103,7 +138,7 @@
                 <!-- Mobile Menu (No-JS friendly) -->
                 <details class="md:hidden mobile-menu-details">
                     <summary class="list-none cursor-pointer">
-                        <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                        <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                     </summary>
                     <div class="absolute left-0 right-0 mt-2 bg-white shadow-lg rounded-b-lg">
                         <a href="#process" class="block py-3 px-6 text-base text-gray-700 hover:bg-gray-100">Il Metodo</a>
@@ -126,6 +161,10 @@
                 <div class="text-center md:text-left">
                     <h1 id="main-title" class="text-4xl md:text-7xl font-bold gradient-text font-brand-title whitespace-nowrap">Kodama HQ</h1>
                     <p class="mt-4 text-xl text-gray-600 max-w-xl">Riportiamo l'equilibrio nell'ecosistema digitale.</p>
+                    <div class="mt-8 flex flex-col gap-4" style="flex-direction:row; flex-wrap:wrap;">
+                        <a href="#process" class="bg-lime-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-lime-700 transition-colors text-center">Scopri il Metodo</a>
+                        <a href="#assessment" class="border-2 border-lime-600 text-lime-700 font-bold py-3 px-8 rounded-lg hover:bg-lime-50 transition-colors text-center">Valuta la tua Maturita</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -161,35 +200,35 @@
     </section>
 
     <!-- Main Content -->
-    <main class="container mx-auto px-6 py-12 space-y-12">
+    <main id="main-content" class="container mx-auto px-6 py-12 space-y-12">
         <!-- Sezione Piano Operativo -->
         <section id="process">
             <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-20 font-section-title">Il Nostro Piano Operativo in 4 Fasi</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
                 <!-- Fase 1 -->
                 <div class="relative bg-white p-6 rounded-xl shadow-lg border-t-4 border-lime-500 step-card">
-                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 16.382V5.618a1 1 0 00-1.447-.894L15 7m-6 3v3m6-3v3m-3-6v3m0 0l-3 1.5m3-1.5l3 1.5M9 7l3-1.5M15 7l-3-1.5m0 0l-3 1.5m3-1.5l3 1.5"></path></svg></div>
+                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 16.382V5.618a1 1 0 00-1.447-.894L15 7m-6 3v3m6-3v3m-3-6v3m0 0l-3 1.5m3-1.5l3 1.5M9 7l3-1.5M15 7l-3-1.5m0 0l-3 1.5m3-1.5l3 1.5"></path></svg></div>
                     <h3 class="text-xl font-bold text-lime-800 mb-3 text-center">Fase 1: Mappatura Strategica</h3>
                     <p class="text-gray-600 text-sm">Utilizzando il <strong>Technology Carbon Standard</strong>, creiamo una mappa completa del vostro IT estate per focalizzare gli sforzi dove contano di più.</p>
                     <p class="text-xs font-semibold text-gray-500 mt-3">RISULTATI CHIAVE: Mappa chiara dell'impronta, riduzione dell'incertezza strategica.</p>
                 </div>
                 <!-- Fase 2 -->
                 <div class="relative bg-white p-6 rounded-xl shadow-lg border-t-4 border-lime-500 step-card">
-                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
                     <h3 class="text-xl font-bold text-lime-800 mb-3 text-center">Fase 2: Assessment di Maturità</h3>
                     <p class="text-gray-600 text-sm">Con la <strong>Sustainable Software Maturity Matrix</strong>, valutiamo il vostro livello attuale. La nostra Gap Analysis rivela le opportunità concrete di miglioramento.</p>
                     <p class="text-xs font-semibold text-gray-500 mt-3">RISULTATI CHIAVE: Profilo di maturità, identificazione delle lacune, baseline misurabile.</p>
                 </div>
                 <!-- Fase 3 -->
                 <div class="relative bg-white p-6 rounded-xl shadow-lg border-t-4 border-lime-500 step-card">
-                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20V4m0 16h6m-6 0H3.586a1 1 0 01-.707-1.707l1.414-1.414a1 1 0 00.707-1.707V11.586a1 1 0 011.707-.707l1.414 1.414a1 1 0 001.707-.707V4m6 16h3.586a1 1 0 00.707-1.707l-1.414-1.414a1 1 0 01-.707-1.707V11.586a1 1 0 00-1.707-.707l-1.414 1.414a1 1 0 01-1.707-.707V4"></path></svg></div>
+                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20V4m0 16h6m-6 0H3.586a1 1 0 01-.707-1.707l1.414-1.414a1 1 0 00.707-1.707V11.586a1 1 0 011.707-.707l1.414 1.414a1 1 0 001.707-.707V4m6 16h3.586a1 1 0 00.707-1.707l-1.414-1.414a1 1 0 01-.707-1.707V11.586a1 1 0 00-1.707-.707l-1.414 1.414a1 1 0 01-1.707-.707V4"></path></svg></div>
                     <h3 class="text-xl font-bold text-lime-800 mb-3 text-center">Fase 3: Roadmap Esecutiva</h3>
                     <p class="text-gray-600 text-sm">Traduciamo l'analisi in un piano d'azione. Definiamo iniziative prioritizzate, OKR misurabili e una timeline chiara, ispirandoci alle Best Practices sul mercato.</p>
                      <p class="text-xs font-semibold text-gray-500 mt-3">RISULTATI CHIAVE: Piano d'azione prioritizzato, business case per le iniziative.</p>
                 </div>
                 <!-- Fase 4 -->
                 <div class="relative bg-white p-6 rounded-xl shadow-lg border-t-4 border-lime-500 step-card">
-                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div>
+                    <div class="flex justify-center mb-4"><svg class="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div>
                     <h3 class="text-xl font-bold text-lime-800 mb-3 text-center">Fase 4: Implementazione e Cultura</h3>
                     <p class="text-gray-600 text-sm">Partiamo con progetti pilota per dimostrare il valore. L'obiettivo finale è integrare la sostenibilità nella vostra cultura aziendale e nei processi quotidiani.</p>
                     <p class="text-xs font-semibold text-gray-500 mt-3">RISULTATI CHIAVE: Successo del pilota dimostrato, team formati, processi aggiornati.</p>
@@ -219,8 +258,8 @@
                             <p id="dilemma-description" class="text-center text-gray-600 mt-2"></p>
                             <div class="flex justify-between items-center mt-4">
                                 <div>
-                                    <p class="text-lg font-semibold">Tentativi Rimasti: <span id="attempts-left" class="text-red-600 font-bold"></span></p>
-                                    <p class="text-lg font-semibold mt-1">Punteggio: <span id="current-score" class="text-lime-600 font-bold">0</span></p>
+                                    <p class="text-lg font-semibold">Tentativi Rimasti: <span id="attempts-left" class="text-red-600 font-bold" aria-live="polite"></span></p>
+                                    <p class="text-lg font-semibold mt-1">Punteggio: <span id="current-score" class="text-lime-600 font-bold" aria-live="polite">0</span></p>
                                 </div>
                                 <div class="w-1/3">
                                     <p class="text-sm font-semibold text-center mb-1">Progresso Sostenibilità</p>
@@ -235,7 +274,7 @@
                             <h3 class="text-xl font-bold text-gray-700 mb-4 text-center">Scegli il tuo argomento</h3>
                             <div id="arguments-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                         </div>
-                        <div id="feedback-message" class="mt-6 text-center font-semibold p-3 rounded-lg hidden"></div>
+                        <div id="feedback-message" class="mt-6 text-center font-semibold p-3 rounded-lg hidden" role="status" aria-live="polite"></div>
                         <div id="next-dilemma-container" class="text-center mt-8 hidden">
                             <button id="next-dilemma-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors text-lg"></button>
                         </div>
@@ -301,8 +340,8 @@
                 <form id="quizForm" class="max-w-3xl mx-auto">
                     <!-- Domande del quiz qui... -->
                     <div class="mb-8">
-                        <label class="block text-lg font-semibold text-gray-800 mb-3">1. Come descriveresti la consapevolezza della tua organizzazione riguardo all'impronta di carbonio della tecnologia?</label>
-                        <select name="q1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
+                        <label for="q1" class="block text-lg font-semibold text-gray-800 mb-3">1. Come descriveresti la consapevolezza della tua organizzazione riguardo all'impronta di carbonio della tecnologia?</label>
+                        <select name="q1" id="q1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
                             <option value="1">Sconosciuta, non è un tema che misuriamo.</option>
                             <option value="2">Siamo consapevoli dei costi energetici generali (es. bollette).</option>
                             <option value="3">Abbiamo report di base (es. dai provider cloud).</option>
@@ -310,8 +349,8 @@
                         </select>
                     </div>
                     <div class="mb-8">
-                        <label class="block text-lg font-semibold text-gray-800 mb-3">2. Qual è il fattore primario nelle decisioni di acquisto di nuovo hardware?</label>
-                        <select name="q2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
+                        <label for="q2" class="block text-lg font-semibold text-gray-800 mb-3">2. Qual è il fattore primario nelle decisioni di acquisto di nuovo hardware?</label>
+                        <select name="q2" id="q2" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
                             <option value="1">Il costo di acquisto più basso.</option>
                             <option value="2">Le performance tecniche.</option>
                             <option value="3">Il costo totale di possesso (TCO), inclusa l'energia.</option>
@@ -319,8 +358,8 @@
                         </select>
                     </div>
                     <div class="mb-8">
-                        <label class="block text-lg font-semibold text-gray-800 mb-3">3. I team di sviluppo software considerano l'efficienza energetica durante la scrittura del codice?</label>
-                        <select name="q3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
+                        <label for="q3" class="block text-lg font-semibold text-gray-800 mb-3">3. I team di sviluppo software considerano l'efficienza energetica durante la scrittura del codice?</label>
+                        <select name="q3" id="q3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
                             <option value="1">Mai, non fa parte dei nostri requisiti.</option>
                             <option value="2">Occasionalmente, se un problema di performance lo richiede.</option>
                             <option value="3">Spesso, ci sono linee guida informali.</option>
@@ -328,8 +367,8 @@
                         </select>
                     </div>
                     <div class="mb-8">
-                        <label class="block text-lg font-semibold text-gray-800 mb-3">4. Come gestite i dispositivi elettronici a fine vita (e-waste)?</label>
-                        <select name="q4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
+                        <label for="q4" class="block text-lg font-semibold text-gray-800 mb-3">4. Come gestite i dispositivi elettronici a fine vita (e-waste)?</label>
+                        <select name="q4" id="q4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
                             <option value="1">Vengono smaltiti senza un processo specifico.</option>
                             <option value="2">Ci affidiamo a un servizio di smaltimento generico.</option>
                             <option value="3">Abbiamo un partner certificato per il riciclo.</option>
@@ -337,8 +376,8 @@
                         </select>
                     </div>
                     <div class="mb-8">
-                        <label class="block text-lg font-semibold text-gray-800 mb-3">5. La vostra strategia cloud include la scelta di region basata sulla disponibilità di energia a basse emissioni?</label>
-                        <select name="q5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
+                        <label for="q5" class="block text-lg font-semibold text-gray-800 mb-3">5. La vostra strategia cloud include la scelta di region basata sulla disponibilità di energia a basse emissioni?</label>
+                        <select name="q5" id="q5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
                             <option value="1">No, scegliamo solo in base a latenza e costi.</option>
                             <option value="2">Ne abbiamo discusso, ma non è un criterio decisionale.</option>
                             <option value="3">È un fattore considerato per i nuovi progetti.</option>
@@ -350,7 +389,7 @@
                     </div>
                 </form>
                 
-                <div id="results" class="hidden mt-10 text-center">
+                <div id="results" class="hidden mt-10 text-center" role="region" aria-live="polite">
                      <div class="p-8 bg-lime-50 rounded-lg border border-lime-200">
                         <h3 id="resultTitle" class="text-2xl font-bold text-lime-800"></h3>
                         <p id="resultText" class="mt-2 text-gray-700 max-w-2xl mx-auto"></p>
@@ -360,7 +399,8 @@
                         <p class="text-gray-600 mb-4">Inserisci la tua email per ricevere un'analisi dettagliata del tuo profilo e i primi 3 passi consigliati, e per prenotare una sessione strategica gratuita di 30 minuti.</p>
                         <form id="leadForm">
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="email" id="leadEmail" placeholder="La tua email di lavoro" required class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
+                                <label for="leadEmail" class="hidden">Email di lavoro</label>
+                                <input type="email" id="leadEmail" placeholder="La tua email di lavoro" required aria-label="La tua email di lavoro" class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500">
                                 <button type="submit" class="bg-lime-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-lime-700 transition-colors">Richiedi il Report</button>
                             </div>
                         </form>
@@ -384,25 +424,29 @@
                     <div class="bg-white p-6 rounded-lg shadow">
                         <p class="text-4xl font-bold gradient-text">~4%</p>
                         <p class="mt-2 font-semibold text-gray-700">delle emissioni globali di gas serra</p>
-                        <p class="text-sm text-gray-500 mt-1">Il settore digitale inquina più dell'intera aviazione civile.</p>
+                        <p class="text-sm text-gray-500 mt-1">Il settore digitale inquina piu dell'intera aviazione civile.</p>
+                        <p class="text-xs text-gray-400 mt-2">Fonte: The Shift Project, 2019</p>
                     </div>
                     <!-- Stat 2 -->
                     <div class="bg-white p-6 rounded-lg shadow">
                         <p class="text-4xl font-bold gradient-text">14%</p>
                         <p class="mt-2 font-semibold text-gray-700">la stima di crescita entro il 2040</p>
-                        <p class="text-sm text-gray-500 mt-1">Senza interventi, l'impronta del digitale è destinata a quasi quadruplicare.</p>
+                        <p class="text-sm text-gray-500 mt-1">Senza interventi, l'impronta del digitale e destinata a quasi quadruplicare.</p>
+                        <p class="text-xs text-gray-400 mt-2">Fonte: Belkhir & Elmeligi, Journal of Cleaner Production, 2018</p>
                     </div>
                     <!-- Stat 3 -->
                     <div class="bg-white p-6 rounded-lg shadow">
                         <p class="text-4xl font-bold gradient-text">62M</p>
                         <p class="mt-2 font-semibold text-gray-700">di tonnellate di e-waste nel 2022</p>
                         <p class="text-sm text-gray-500 mt-1">Un peso in rifiuti elettronici pari a 1.55 milioni di camion da 40 tonnellate.</p>
+                        <p class="text-xs text-gray-400 mt-2">Fonte: Global E-waste Monitor, 2024</p>
                     </div>
                     <!-- Stat 4 -->
                     <div class="bg-white p-6 rounded-lg shadow">
                         <p class="text-4xl font-bold gradient-text">x2</p>
                         <p class="mt-2 font-semibold text-gray-700">Consumo energetico dei datacenter</p>
-                        <p class="text-sm text-gray-500 mt-1">Si prevede che il consumo raddoppierà entro il 2026, spinto soprattutto dall'AI.</p>
+                        <p class="text-sm text-gray-500 mt-1">Si prevede che il consumo raddoppiera entro il 2026, spinto soprattutto dall'AI.</p>
+                        <p class="text-xs text-gray-400 mt-2">Fonte: IEA, Electricity 2024</p>
                     </div>
                 </div>
                  <div class="mt-10 text-lg text-gray-600">
@@ -410,8 +454,11 @@
                         Questi numeri non sono solo statistiche: rappresentano costi energetici in aumento, catene di approvvigionamento a rischio e una crescente pressione da parte di consumatori e legislatori. Agire ora significa trasformare questi rischi in opportunità, costruendo un'infrastruttura IT efficiente, resiliente e pronta per il futuro.
                     </p>
                     <p>
-                        Per maggiori informazioni contattateci: <strong>info@kodamahq.it</strong>    
-                    </p> 
+                        Per maggiori informazioni contattateci: <a href="mailto:info@kodamahq.it" class="font-bold text-lime-700 hover:text-lime-800 transition-colors">info@kodamahq.it</a>
+                    </p>
+                    <div class="mt-6">
+                        <a href="#assessment" class="bg-lime-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-lime-700 transition-colors">Fai il primo passo: valuta la tua maturita</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -437,372 +484,6 @@
         </div>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- LOGICA DEL GIOCO ---
-            const gameState = {
-                currentDilemmaIndex: 0,
-                totalScore: 0,
-                choices: [],
-                dilemmas: [
-                    {
-                        title: "Dilemma 1: Scelta dell'Energia",
-                        description: "Dobbiamo decidere se investire in energia rinnovabile (più costosa inizialmente) o mantenere i fornitori tradizionali a basso costo.",
-                        arguments: [
-                            { text: "Richiedere la certificazione ISO 50001 per l'efficienza energetica.", affects: ['IT/Infra', 'Compliance'], points: 2 },
-                            { text: "Evidenziare i benefici reputazionali di un PUE (Power Usage Effectiveness) basso.", affects: ['Marketing', 'IT/Infra'], points: 2 },
-                            { text: "Introdurre clausole per la trasparenza sulla Carbon Intensity (CUE) della regione del datacenter.", affects: ['R&D', 'Compliance'], points: 2 },
-                            { text: "Lanciare una campagna di marketing per piantare alberi e compensare le emissioni.", affects: [], points: 0 }
-                        ]
-                    },
-                    {
-                        title: "Dilemma 2: Gestione dei Rifiuti Elettronici (E-waste)",
-                        description: "L'hardware obsoleto deve essere sostituito. Scegliamo un fornitore di smaltimento certificato (più caro) o uno più economico?",
-                        arguments: [
-                            { text: "Inserire una clausola che obbliga il fornitore a fornire un report di tracciabilità del riciclo.", affects: ['Supply Chain', 'Compliance'], points: 2 },
-                            { text: "Promuovere un programma di 'seconda vita' per i device, donando l'hardware funzionante.", affects: ['Marketing', 'IT/Infra'], points: 2 },
-                            { text: "Valutare fornitori che offrono una percentuale di hardware ricondizionato per i nuovi acquisti.", affects: ['Supply Chain', 'R&D'], points: 2 },
-                            { text: "Acquistare crediti di carbonio per l'e-waste prodotto.", affects: [], points: 0 }
-                        ]
-                    },
-                    {
-                        title: "Dilemma 3: Adozione di Software Ottimizzato",
-                        description: "Possiamo sviluppare software più efficiente, ma richiederà più tempo, rallentando il time-to-market. Cosa prioritizziamo?",
-                        arguments: [
-                            { text: "Integrare metriche di eco-design (es. SCI) nel processo di sviluppo e nei requisiti contrattuali.", affects: ['R&D', 'IT/Infra'], points: 2 },
-                            { text: "Richiedere che il software garantisca compatibilità con hardware datato per almeno 5 anni.", affects: ['Supply Chain', 'Compliance'], points: 2 },
-                            { text: "Comunicare l'efficienza energetica del software come un vantaggio competitivo.", affects: ['Marketing', 'R&D'], points: 2 },
-                            { text: "Aumentare la RAM sui server per far girare più velocemente il software attuale.", affects: [], points: 0 }
-                        ]
-                    },
-                     {
-                        title: "Dilemma 4: Strategia Cloud e Sovra-provisioning",
-                        description: "Il nostro utilizzo del cloud è cresciuto, ma sospettiamo di avere molte risorse sovra-dimensionate e inattive. Come affrontiamo il problema?",
-                        arguments: [
-                            { text: "Implementare una policy di 'right-sizing' automatico e spegnimento delle risorse non utilizzate (lightswitch ops).", affects: ['IT/Infra', 'Supply Chain'], points: 2 },
-                            { text: "Scegliere le region cloud in base alla loro Carbon Intensity e spostare i carichi di lavoro non critici (demand shifting).", affects: ['R&D', 'Compliance'], points: 2 },
-                            { text: "Rendere pubblici i nostri sforzi di ottimizzazione cloud nel report di sostenibilità.", affects: ['Marketing', 'IT/Infra'], points: 2 },
-                            { text: "Acquistare istanze cloud più grandi per garantire di non avere mai problemi di performance.", affects: [], points: 0 }
-                        ]
-                    }
-                ],
-                units: {
-                    'IT/Infra': { name: 'IT/Infrastruttura', convinced: false, description: 'Minimizzare costi operativi, mantenendo performance e stabilità.' },
-                    'R&D': { name: 'R&D Software', convinced: false, description: 'Innovare e rilasciare nuove funzionalità velocemente.' },
-                    'Supply Chain': { name: 'Supply Chain', convinced: false, description: 'Ottimizzare i costi e i tempi di approvvigionamento.' },
-                    'Marketing': { name: 'Marketing & PR', convinced: false, description: 'Costruire una forte reputazione del brand e attrarre clienti.' },
-                    'Compliance': { name: 'Compliance & Legal', convinced: false, description: 'Assicurare la conformità alle normative e ridurre i rischi legali.' }
-                }
-            };
-
-            let attempts;
-            const startScreen = document.getElementById('start-screen');
-            const gameScreen = document.getElementById('game-screen');
-            const endScreen = document.getElementById('end-screen');
-            const startGameBtn = document.getElementById('start-game-btn');
-            const restartGameBtn = document.getElementById('restart-game-btn');
-            const nextDilemmaBtn = document.getElementById('next-dilemma-btn');
-            const currentScoreEl = document.getElementById('current-score');
-
-            function shuffleArray(array) {
-                for (let i = array.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [array[i], array[j]] = [array[j], array[i]];
-                }
-            }
-
-            startGameBtn.addEventListener('click', startGame);
-            restartGameBtn.addEventListener('click', startGame);
-            nextDilemmaBtn.addEventListener('click', nextDilemma);
-
-            function startGame() {
-                gameState.currentDilemmaIndex = 0;
-                gameState.totalScore = 0;
-                gameState.choices = [];
-                Object.values(gameState.units).forEach(u => u.convinced = false);
-                startScreen.classList.add('hidden');
-                endScreen.classList.add('hidden');
-                gameScreen.classList.remove('hidden');
-                loadDilemma(gameState.currentDilemmaIndex);
-            }
-            
-            function loadDilemma(index) {
-                Object.values(gameState.units).forEach(u => u.convinced = false);
-                const dilemma = gameState.dilemmas[index];
-                attempts = 2;
-                
-                document.getElementById('dilemma-title').textContent = dilemma.title;
-                document.getElementById('dilemma-description').textContent = dilemma.description;
-                document.getElementById('attempts-left').textContent = attempts;
-                currentScoreEl.textContent = gameState.totalScore;
-                document.getElementById('progress-bar').style.width = '0%';
-                document.getElementById('next-dilemma-container').classList.add('hidden');
-                document.getElementById('feedback-message').classList.add('hidden');
-
-                renderUnits();
-                const shuffledArguments = [...dilemma.arguments];
-                shuffleArray(shuffledArguments);
-                renderArguments(shuffledArguments);
-            }
-
-            function renderUnits() {
-                const container = document.getElementById('units-container');
-                container.innerHTML = '';
-                for (const unitKey in gameState.units) {
-                    const unit = gameState.units[unitKey];
-                    const card = document.createElement('div');
-                    card.className = `unit-card border-2 p-4 rounded-lg text-center ${unit.convinced ? 'convinced' : 'border-gray-300'}`;
-                    card.innerHTML = `<h4 class="font-bold text-lg">${unit.name}</h4><p class="text-sm text-gray-500 mt-1">${unit.description}</p><p class="mt-2 text-sm font-semibold">Stato: <span class="${unit.convinced ? 'text-green-600' : 'text-gray-600'}">${unit.convinced ? 'Convinto!' : 'Neutrale'}</span></p>`;
-                    container.appendChild(card);
-                }
-            }
-
-            function renderArguments(args) {
-                const container = document.getElementById('arguments-container');
-                container.innerHTML = '';
-                args.forEach(arg => {
-                    const button = document.createElement('button');
-                    button.className = 'argument-btn bg-white p-4 rounded-lg shadow hover:bg-gray-50 text-left border';
-                    button.innerHTML = `<p class="font-semibold">${arg.text}</p>`;
-                    button.onclick = (e) => selectArgument(arg, e.currentTarget);
-                    container.appendChild(button);
-                });
-            }
-
-            function selectArgument(arg, button) {
-                if (attempts <= 0) return;
-                
-                button.disabled = true;
-
-                attempts--;
-                document.getElementById('attempts-left').textContent = attempts;
-                
-                let convincedUnits = [];
-                arg.affects.forEach(unitKey => {
-                    if (!gameState.units[unitKey].convinced) {
-                        gameState.units[unitKey].convinced = true;
-                        convincedUnits.push(gameState.units[unitKey].name);
-                    }
-                });
-                
-                gameState.totalScore += arg.points * convincedUnits.length;
-                currentScoreEl.textContent = gameState.totalScore;
-                
-                gameState.choices.push({
-                    dilemmaIndex: gameState.currentDilemmaIndex,
-                    argumentText: arg.text,
-                    convinced: convincedUnits,
-                    points: arg.points * convincedUnits.length
-                });
-                
-                const feedback = document.getElementById('feedback-message');
-                if (arg.points > 0 && convincedUnits.length > 0) {
-                    feedback.textContent = `Ottimo! Hai convinto: ${convincedUnits.join(', ')}.`;
-                    feedback.className = 'mt-6 text-center font-semibold p-3 rounded-lg bg-green-100 text-green-800';
-                } else if (arg.points > 0 && convincedUnits.length === 0) {
-                    feedback.textContent = 'Questo argomento non ha convinto nessuno di nuovo, ma ha rafforzato la discussione.';
-                    feedback.className = 'mt-6 text-center font-semibold p-3 rounded-lg bg-yellow-100 text-yellow-800';
-                } else {
-                     feedback.textContent = 'Questo argomento non ha convinto nessuno. Sembrava una buona idea, ma non ha centrato gli interessi delle business unit.';
-                    feedback.className = 'mt-6 text-center font-semibold p-3 rounded-lg bg-red-100 text-red-800';
-                }
-                feedback.classList.remove('hidden');
-
-                renderUnits();
-                updateProgress();
-
-                if (Object.values(gameState.units).every(u => u.convinced) || attempts === 0) {
-                    endDilemma();
-                }
-            }
-
-            function updateProgress() {
-                const convincedCount = Object.values(gameState.units).filter(u => u.convinced).length;
-                document.getElementById('progress-bar').style.width = `${(convincedCount / 5) * 100}%`;
-            }
-
-            function endDilemma() {
-                document.querySelectorAll('#arguments-container button').forEach(button => button.disabled = true);
-                const nextContainer = document.getElementById('next-dilemma-container');
-                nextContainer.classList.remove('hidden');
-                nextDilemmaBtn.textContent = (gameState.currentDilemmaIndex === gameState.dilemmas.length - 1) ? 'Vedi Risultato Finale' : 'Prossimo Dilemma';
-            }
-
-            function nextDilemma() {
-                gameState.currentDilemmaIndex++;
-                if (gameState.currentDilemmaIndex < gameState.dilemmas.length) {
-                    loadDilemma(gameState.currentDilemmaIndex);
-                } else {
-                    showEndScreen();
-                }
-            }
-            
-            function showEndScreen() {
-                gameScreen.classList.add('hidden');
-                endScreen.classList.remove('hidden');
-                document.getElementById('end-score').textContent = `Punteggio Sostenibilità Finale: ${gameState.totalScore}`;
-                
-                let title, summary;
-                if (gameState.totalScore >= 32) {
-                    title = "Risultato Eccellente!";
-                    summary = "Hai guidato il team verso le scelte più sostenibili in ogni dilemma, bilanciando perfettamente innovazione, costi e responsabilità. La tua capacità di argomentare ha creato un consenso forte e un impatto positivo duraturo.";
-                } else if (gameState.totalScore >= 20) {
-                    title = "Buon Risultato!";
-                    summary = "Hai ottenuto un buon compromesso, portando l'azienda verso un percorso di maggiore sostenibilità. Alcune decisioni sono state difficili, ma hai gettato le basi per un cambiamento culturale significativo. Riprova per vedere se riesci a raggiungere il risultato eccellente!";
-                } else {
-                    title = "Margini di Miglioramento";
-                    summary = "Il percorso è stato complesso e non tutte le business unit hanno abbracciato pienamente la visione sostenibile. Questo risultato evidenzia l'importanza di una comunicazione mirata. Rigioca per affinare la tua strategia e convincere tutti!";
-                }
-                document.getElementById('end-title').textContent = title;
-                document.getElementById('end-summary').textContent = summary;
-                
-                renderDilemmaSummary();
-                setupShareLinks();
-            }
-
-            function renderDilemmaSummary() {
-                const container = document.getElementById('dilemma-summary-container');
-                container.innerHTML = '<h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Riepilogo delle tue scelte</h3>';
-                gameState.dilemmas.forEach((dilemma, index) => {
-                    const choicesForDilemma = gameState.choices.filter(c => c.dilemmaIndex === index);
-                    let choicesHtml = choicesForDilemma.map(choice => 
-                        `<li class="text-sm"><strong>Scelta:</strong> "${choice.argumentText}" - <span class="${choice.points > 0 ? 'text-green-600' : 'text-red-600'}">Punti: ${choice.points}</span></li>`
-                    ).join('');
-
-                    const explanation = getDilemmaExplanation(index);
-
-                    container.innerHTML += `
-                        <div class="bg-gray-100 p-4 rounded-lg">
-                            <h4 class="font-bold text-gray-700">${dilemma.title}</h4>
-                            <ul class="list-disc list-inside mt-2">${choicesHtml || '<li class="text-sm text-gray-500">Nessuna scelta efficace registrata.</li>'}</ul>
-                            <p class="text-sm mt-2 text-gray-600 italic">${explanation}</p>
-                        </div>
-                    `;
-                });
-            }
-
-            function getDilemmaExplanation(index) {
-                const explanations = [
-                    "**Spiegazione:** Le scelte più efficaci qui sono quelle che legano la sostenibilità a metriche concrete (ISO 50001, PUE, CUE), che interessano direttamente IT, Compliance e R&D. La compensazione tramite alberi, sebbene positiva, è vista come un'azione di marketing scollegata dall'operatività (greenwashing).",
-                    "**Spiegazione:** La tracciabilità e il riuso/ricondizionamento sono azioni misurabili e concrete che impattano la Supply Chain e la Compliance. L'acquisto di crediti di carbonio è un'azione di compensazione, non di riduzione alla fonte, e quindi meno strategica per le operation.",
-                    "**Spiegazione:** Integrare le metriche nel processo di sviluppo (SCI) e garantire la longevità dell'hardware sono cambiamenti strutturali che convincono R&D e Compliance. Aumentare la RAM è una soluzione temporanea e inefficiente che non risolve il problema alla radice, ma anzi aumenta il consumo energetico.",
-                    "**Spiegazione:** Il right-sizing e il demand-shifting sono pratiche di FinOps/GreenOps che portano a risparmi misurabili e a una riduzione delle emissioni, convincendo IT, Supply Chain e R&D. Acquistare istanze più grandi è un anti-pattern che aumenta sprechi e costi nel lungo periodo."
-                ];
-                return explanations[index];
-            }
-            
-            function setupShareLinks() {
-                const score = gameState.totalScore;
-                const text = encodeURIComponent(`Ho ottenuto un punteggio di ${score} nel Datacenter Dilemma di Kodama HQ! Metti alla prova le tue abilità di consulenza sulla sostenibilità IT.`);
-                const url = encodeURIComponent(window.location.href);
-
-                document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
-                document.getElementById('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?text=${text}&url=${url}`;
-                document.getElementById('share-email').href = `mailto:?subject=Ho provato il Datacenter Dilemma di Kodama HQ!&body=${text} ${url}`;
-            }
-
-            // --- LOGICA DEL QUESTIONARIO ---
-            const quizForm = document.getElementById('quizForm');
-            const resultsDiv = document.getElementById('results');
-            const resultTitle = document.getElementById('resultTitle');
-            const resultText = document.getElementById('resultText');
-            const leadForm = document.getElementById('leadForm');
-            const leadSuccess = document.getElementById('lead-success');
-            
-            quizForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const formData = new FormData(quizForm);
-                let score = 0;
-                
-                for (let value of formData.values()) {
-                    score += parseInt(value);
-                }
-
-                let profileTitle = '';
-                let fallbackText = '';
-
-                if (score <= 8) {
-                    profileTitle = 'Profilo: Seme (Aspiring & Aware)';
-                    fallbackText = 'La vostra organizzazione è nelle fasi iniziali del percorso. C\'è un enorme potenziale di miglioramento, partendo dalla misurazione dell\'impronta attuale (Fase 1) per costruire una base solida. I primi passi possono portare a significativi risparmi e a una maggiore efficienza.';
-                } else if (score <= 16) {
-                    profileTitle = 'Profilo: Albero (Acting & Awesome)';
-                    fallbackText = 'State già implementando pratiche sostenibili. L\'opportunità ora è di sistematizzare e scalare queste iniziative, integrandole pienamente nella cultura aziendale. Una Roadmap strategica (Fase 3) può aiutarvi a massimizzare l\'impatto.';
-                } else {
-                    profileTitle = 'Profilo: Foresta (Inspiring)';
-                    fallbackText = 'Siete tra i leader della sostenibilità IT. La sfida è mantenere l\'eccellenza e innovare continuamente, esplorando pratiche avanzate come il Carbon-Aware Computing e diventando un punto di riferimento per il settore.';
-                }
-                
-                resultTitle.textContent = profileTitle;
-                resultText.innerHTML = `<p>${fallbackText}</p>`;
-                resultsDiv.classList.remove('hidden');
-                resultsDiv.scrollIntoView({ behavior: 'smooth' });
-            });
-
-            leadForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const email = document.getElementById('leadEmail').value;
-                const subject = encodeURIComponent("Richiesta Report Sostenibilità IT - Kodama HQ");
-
-                const formData = new FormData(quizForm);
-                let body = "Ciao,\n\n Ecco i miei risultati all'Assessment Sostenibilità IT:\n\n";
-                let score = 0;
-                let i = 1;
-                for (let [key, value] of formData.entries()) {
-                    score += parseInt(value);
-                    const select = document.querySelector(`select[name="${key}"]`);
-                    const question = select.previousElementSibling.textContent;
-                    const answerText = select.options[select.selectedIndex].text;
-                    body += `${i}. ${question}\nRisposta: ${answerText}\n\n`;
-                    i++;
-                }
-
-                let profileTitle = '';
-                 if (score <= 8) {
-                    profileTitle = 'Seme (Aspiring & Aware)';
-                } else if (score <= 16) {
-                    profileTitle = 'Albero (Acting & Awesome)';
-                } else {
-                    profileTitle = 'Foresta (Inspiring)';
-                }
-                body += `Profilo di Maturità Stimato: ${profileTitle}\n`;
-                body += `Email del contatto: ${email}\n`;
-                
-                const bodyEncoded = encodeURIComponent(body);
-                window.location.href = `mailto:info@kodamahq.it?subject=${subject}&body=${bodyEncoded}`;
-
-                leadForm.classList.add('hidden');
-                leadSuccess.classList.remove('hidden');
-            });
-
-            // --- LOGICA MENU MOBILE E HEADER FISSO ---
-            const mainNav = document.getElementById('main-nav');
-            const navBrand = document.getElementById('nav-brand');
-            const mainTitle = document.getElementById('main-title');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        navBrand.classList.add('opacity-0');
-                        navBrand.classList.remove('opacity-100');
-                    } else {
-                        navBrand.classList.remove('opacity-0');
-                        navBrand.classList.add('opacity-100');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            if (mainTitle) {
-                observer.observe(mainTitle);
-            }
-
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    mainNav.classList.add('scrolled');
-                } else {
-                    mainNav.classList.remove('scrolled');
-                }
-            });
-        });
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>

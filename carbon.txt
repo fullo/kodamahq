@@ -1,0 +1,22 @@
+# carbon.txt — https://carbontxt.org/
+# Sustainability disclosure for www.kodamahq.it
+
+Org: Kodama HQ (Daruma Consulting di Francesco Fullone)
+Via: https://www.kodamahq.it
+Contact: info@kodamahq.it
+
+# Upstream providers
+Upstream:
+  - GitHub Pages (Microsoft / GitHub)
+    Via: https://github.com
+    Note: GitHub has committed to being carbon negative by 2030
+
+# Sustainability practices
+Practices:
+  - Static site, no server-side processing
+  - Optimized images (WebP format)
+  - No third-party trackers or analytics
+  - Minimal JavaScript footprint
+  - System of lightweight CSS (no framework CDN)
+  - Member of W3C Sustainable Web Design community group
+  - Member of Green Software Foundation
